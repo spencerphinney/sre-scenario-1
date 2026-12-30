@@ -1,0 +1,23 @@
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/":
+            self.send_response(200)
+            self.send_header("Content-type", "text/plain")
+            self.end_headers()
+            self.wfile.write(b"Hello World from OCI SRE Demo!\n")
+        elif self.path == "/health":
+            self.send_response(200)
+            self.send_header("Content-type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"status": "ok"}\n')
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+if __name__ == "__main__":
+    # Bind to 0.0.0.0 so the container port is reachable externally
+    server = HTTPServer(("0.0.0.0", 8080), Handler)
+    print("Server listening on 0.0.0.0:8080", flush=True)
+    server.serve_forever()

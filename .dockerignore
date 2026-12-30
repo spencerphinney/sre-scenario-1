@@ -1,0 +1,8 @@
+.git
+.gitignore
+README.md
+setup.sh
+__pycache__/
+*.pyc
+*.key
+*.pub
